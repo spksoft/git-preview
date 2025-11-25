@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { compressUrl } from "@/lib/url-compress";
 
 export default function Home() {
   const [url, setUrl] = useState("");
@@ -10,7 +11,8 @@ export default function Home() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (url.trim()) {
-      router.push(`/preview?url=${encodeURIComponent(url.trim())}`);
+      const compressed = compressUrl(url.trim());
+      router.push(`/preview?v=2&url=${compressed}`);
     }
   };
 
